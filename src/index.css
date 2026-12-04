@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --app-bg: #F7F7FA;
+    --sidebar-bg: #FFFFFF;
+    --sidebar-text: #0F172A;
+    --sidebar-muted: #64748B;
+    --sidebar-hover: rgba(15, 23, 42, 0.055);
+    --sidebar-border: #E2E8F0;
+    --header-bg: rgba(255, 255, 255, 0.94);
+    --header-bg-solid: #FFFFFF;
+    --card-bg: #FFFFFF;
+    --card-border: #E2E8F0;
+    --surface-subtle: #F1F5F9;
+    --surface-hover: #E2E8F0;
+    --input-bg: #FFFFFF;
+    --title-color: #0F172A;
+    --body-color: #1E293B;
+    --muted-color: #64748B;
+    --brand-primary: #EA1D2C;
+    --brand-accent: #FFB800;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--app-bg);
+    color: var(--body-color);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--app-bg);
+    color: var(--body-color);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark theme harmonization so cards, inputs and typography adapt smoothly */
+:root[data-theme-mode="dark"] .bg-white,
+:root[data-theme-mode="dark"] .bg-white\/95,
+:root[data-theme-mode="dark"] .bg-white\/90 {
+  background-color: var(--card-bg) !important;
+}
+
+:root[data-theme-mode="dark"] .bg-white\/60,
+:root[data-theme-mode="dark"] .bg-white\/70 {
+  background-color: var(--surface-subtle) !important;
+}
+
+:root[data-theme-mode="dark"] .bg-slate-50,
+:root[data-theme-mode="dark"] .bg-slate-50\/60,
+:root[data-theme-mode="dark"] .bg-slate-50\/90,
+:root[data-theme-mode="dark"] .bg-\[\#FAFBFD\],
+:root[data-theme-mode="dark"] .bg-\[\#F7F7FA\],
+:root[data-theme-mode="dark"] .bg-\[\#F4F5FA\] {
+  background-color: var(--surface-subtle) !important;
+}
+
+:root[data-theme-mode="dark"] .bg-slate-100,
+:root[data-theme-mode="dark"] .hover\:bg-slate-100:hover,
+:root[data-theme-mode="dark"] .hover\:bg-slate-50:hover {
+  background-color: var(--surface-hover) !important;
+}
+
+:root[data-theme-mode="dark"] .border-slate-100,
+:root[data-theme-mode="dark"] .border-slate-200,
+:root[data-theme-mode="dark"] .border-slate-200\/70,
+:root[data-theme-mode="dark"] .border-slate-200\/75,
+:root[data-theme-mode="dark"] .border-slate-200\/80,
+:root[data-theme-mode="dark"] .border-slate-200\/90,
+:root[data-theme-mode="dark"] .border-slate-300 {
+  border-color: var(--card-border) !important;
+}
+
+:root[data-theme-mode="dark"] .text-slate-900,
+:root[data-theme-mode="dark"] .text-slate-800 {
+  color: var(--title-color) !important;
+}
+
+:root[data-theme-mode="dark"] .text-slate-700,
+:root[data-theme-mode="dark"] .text-slate-600 {
+  color: var(--body-color) !important;
+}
+
+:root[data-theme-mode="dark"] .text-slate-500,
+:root[data-theme-mode="dark"] .text-slate-400 {
+  color: var(--muted-color) !important;
+}
+
+:root[data-theme-mode="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+:root[data-theme-mode="dark"] select,
+:root[data-theme-mode="dark"] textarea {
+  background-color: var(--input-bg) !important;
+  color: var(--title-color) !important;
+  border-color: var(--card-border) !important;
+}
+
+:root[data-theme-mode="dark"] input::placeholder,
+:root[data-theme-mode="dark"] textarea::placeholder {
+  color: var(--muted-color) !important;
+}
+
+/* Clean custom scrollbar for horizontal kanban columns */
+.kanban-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 6px;
+}
+
+.kanban-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kanban-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 9999px;
+}
+
+.kanban-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
